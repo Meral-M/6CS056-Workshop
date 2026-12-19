@@ -49,7 +49,7 @@ class CrudTest extends TestCase
     public function test_resource_routes_and_missing_record(): void
     {
         $this->get('/')->assertOk();
-        $this->assertCount(14, collect(app('router')->getRoutes())->filter(fn ($r) => str_starts_with((string) $r->getName(), 'students.') || str_starts_with((string) $r->getName(), 'courses.')));
+        $this->assertCount(16, collect(app('router')->getRoutes())->filter(fn ($r) => str_starts_with((string) $r->getName(), 'students.') || str_starts_with((string) $r->getName(), 'courses.')));
         $this->get('/students/9999')->assertNotFound();
         $this->get('/courses/9999')->assertNotFound();
     }

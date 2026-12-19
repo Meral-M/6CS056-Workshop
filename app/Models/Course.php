@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 
 class Course extends Model
 {
+    public const DIFFICULTIES = ['Easy', 'Medium', 'Hard'];
+
     protected $fillable = [
         'name',
         'description',

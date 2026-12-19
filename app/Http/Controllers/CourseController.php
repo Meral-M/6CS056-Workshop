@@ -15,7 +15,7 @@ class CourseController extends Controller
             ? Course::latest()->get()
             : $request->user()->courses()->latest()->get();
 
-        return view('course.list', ['courses' => $courses]);
+        return view('courses.list', ['courses' => $courses]);
     }
 
     public function search(Request $request)
@@ -28,7 +28,7 @@ class CourseController extends Controller
             : $user->courses()->getQuery();
 
         if ($search !== '') {
-            $query->where('name', 'like', '%' . $search . '%');
+            $query->where('name', 'like', '%'.$search.'%');
         }
 
         $courses = $query->latest()->get();
@@ -93,7 +93,7 @@ class CourseController extends Controller
             'description' => 'nullable|string',
             'duration' => 'required|integer|min:1',
             'fee' => 'required|numeric|min:0',
-            'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
+            'difficulty' => ['required', Rule::in(Course::DIFFICULTIES)],
             'is_active' => 'boolean',
         ];
     }

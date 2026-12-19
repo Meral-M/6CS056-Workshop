@@ -1,44 +1,56 @@
 <x-layouts.app title="Students">
-    <h1>Students</h1>
+    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900">Students</h1>
+            <p class="text-sm text-gray-500 mt-1">Search students and paginate through records.</p>
+        </div>
+    </div>
 
-    <div class="form-group">
-        <label for="student-search">Search Students</label>
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm p-4 mb-6">
+        <label for="student-search" class="block text-sm font-medium text-gray-700 mb-1">Search Students</label>
         <input
             type="search"
             id="student-search"
             placeholder="Search students..."
+            class="block w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
         >
     </div>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+    <div class="bg-white border border-gray-200 rounded-lg shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[640px] text-left text-sm">
+                <thead class="bg-gray-50 border-b border-gray-200 text-gray-700">
+                    <tr>
+                        <th class="px-4 py-3 font-semibold">ID</th>
+                        <th class="px-4 py-3 font-semibold">Name</th>
+                        <th class="px-4 py-3 font-semibold">Email</th>
+                        <th class="px-4 py-3 font-semibold">Phone</th>
+                        <th class="px-4 py-3 font-semibold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body" class="divide-y divide-gray-200">
+                    {{-- Students will be loaded using Fetch API --}}
+                </tbody>
+            </table>
+        </div>
+    </div>
 
-    <div id="student-pagination">
+    <div id="student-pagination" class="mt-4 flex flex-wrap items-center justify-between gap-3">
         <button
             type="button"
             id="student-previous"
             disabled
+            class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition"
         >
             Previous
         </button>
-        <span id="student-page">
+        <span id="student-page" class="text-sm font-medium text-gray-700">
             Page 1
         </span>
         <button
             type="button"
             id="student-next"
+            class="inline-flex items-center justify-center rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-50 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer transition"
         >
             Next
         </button>
@@ -69,7 +81,7 @@
             let studentTableRows = '';
 
             if (!data.students || data.students.length === 0) {
-                studentTableRows = '<tr><td colspan="5">No students found.</td></tr>';
+                studentTableRows = '<tr><td colspan="5" class="px-4 py-6 text-center text-gray-500">No students found.</td></tr>';
                 return studentTableRows;
             }
 
@@ -80,14 +92,16 @@
                 const phone = escapeHtml(student.phone);
 
                 studentTableRows += `
-                    <tr>
-                        <td>${id}</td>
-                        <td>${name}</td>
-                        <td>${email}</td>
-                        <td>${phone}</td>
-                        <td>
-                            <a href="/students/${id}">View</a>
-                            <a href="/students/${id}/edit">Edit</a>
+                    <tr class="hover:bg-gray-50 transition">
+                        <td class="px-4 py-3 text-gray-700 whitespace-nowrap">${id}</td>
+                        <td class="px-4 py-3 font-medium text-gray-900 whitespace-nowrap">${name}</td>
+                        <td class="px-4 py-3 text-gray-700 whitespace-nowrap">${email}</td>
+                        <td class="px-4 py-3 text-gray-700 whitespace-nowrap">${phone}</td>
+                        <td class="px-4 py-3 whitespace-nowrap">
+                            <div class="flex items-center gap-3">
+                                <a href="/students/${id}" class="text-blue-600 hover:text-blue-800 font-medium">View</a>
+                                <a href="/students/${id}/edit" class="text-gray-700 hover:text-gray-900 font-medium">Edit</a>
+                            </div>
                         </td>
                     </tr>
                 `;
@@ -140,7 +154,7 @@
                 if (error.name === 'AbortError') {
                     return;
                 }
-                studentTableBody.innerHTML = '<tr><td colspan="5">Could not load students. Please try again.</td></tr>';
+                studentTableBody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-red-600">Could not load students. Please try again.</td></tr>';
             }
         }
 
